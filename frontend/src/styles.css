@@ -1,0 +1,389 @@
+/* ตัวแปรสี: เปลี่ยนที่เดียว ใช้ได้ทั้งเว็บ */
+:root {
+  --coffee: #5b3a29;
+  --coffee-dark: #3e2619;
+  --cream: #fbf6f0;
+  --card: #ffffff;
+  --border: #e3d6c8;
+  --text: #2a1d15;
+  --muted: #6b5a4e;
+  --error: #b3261e;
+  --success: #1e6b3a;
+  --warning: #8a5a00;
+  --focus: #1a5fd0;
+  --radius: 0.75rem;
+
+  font-family: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  margin: 0 0 0.5rem;
+}
+
+/* ตัวบ่งชี้โฟกัสที่เห็นชัด สำหรับผู้ใช้คีย์บอร์ด (ภารกิจ A) */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ซ่อนจากสายตา แต่โปรแกรมอ่านหน้าจอยังอ่านได้ */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.site-header {
+  background: var(--coffee);
+  color: #fff;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.site-header p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.header-inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* เลย์เอาต์หลัก: จอเล็กเรียงบนลงล่าง จอกว้าง (≥ 800px) แบ่งสองคอลัมน์ด้วย Grid */
+.layout {
+  display: grid;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+@media (min-width: 800px) {
+  .layout {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+}
+
+/* แผงที่กว้างเต็มแถว (คำสั่งซื้อของฉัน / คิวพนักงาน) */
+.wide {
+  grid-column: 1 / -1;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--coffee);
+  background: #fff;
+  color: var(--coffee);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  min-height: 2.75rem; /* ปุ่มใหญ่พอให้แตะบนมือถือได้ */
+}
+
+button:hover {
+  background: var(--cream);
+}
+
+button.primary,
+button[aria-pressed='true'] {
+  background: var(--coffee);
+  color: #fff;
+}
+
+button.primary:hover {
+  background: var(--coffee-dark);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+input,
+textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+input[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+/* ค้นหา: Flexbox ให้ช่องกรอกยืดเต็ม ปุ่มอยู่ด้านขวา */
+.search-form {
+  margin-bottom: 1rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* กริดการ์ดเครื่องดื่ม: ใช้ได้ตั้งแต่จอกว้าง 320px (min(100%, ...) กันการ์ดล้นจอ) */
+.drink-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+}
+
+.drink-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.drink-card.is-selected {
+  border-color: var(--coffee);
+  box-shadow: 0 0 0 2px var(--coffee);
+}
+
+.drink-card h3 {
+  font-size: 1.05rem;
+}
+
+.drink-card button {
+  margin-top: auto;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--coffee);
+  margin: 0;
+}
+
+/* ฟอร์มสั่ง */
+.order-form {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.field {
+  margin: 0 0 1rem;
+  border: 0;
+  padding: 0;
+}
+
+.field label,
+.field legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.sweetness-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.field .radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 400;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+.radio-option input {
+  width: auto;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0.25rem 0 0;
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0;
+}
+
+/* กล่องข้อความสถานะ */
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--cream);
+  color: var(--muted);
+}
+
+.notice-error {
+  background: #fdecea;
+  color: var(--error);
+}
+
+.notice-warning {
+  background: #fff4e0;
+  color: var(--warning);
+}
+
+.notice-success {
+  background: #e6f4ea;
+  color: var(--success);
+}
+
+.queue-number {
+  font-size: 1.5rem;
+}
+
+/* ล็อกอิน/สมัคร */
+.auth-form {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+}
+
+.auth-form h2 {
+  font-size: 1.1rem;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.link-button {
+  border-color: transparent;
+  text-decoration: underline;
+}
+
+/* หัวข้อ + ปุ่มรีเฟรช */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+/* คำสั่งซื้อของฉัน */
+.order-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.order-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.order-main {
+  flex: 1;
+  min-width: 10rem;
+}
+
+.queue-badge {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--coffee);
+}
+
+.status-label {
+  font-weight: 600;
+}
+
+/* สีบอกสถานะ ใช้คู่กับข้อความเสมอ (ไม่ใช้สีอย่างเดียว คนตาบอดสีจะแยกไม่ออก) */
+.status-ready .status-label,
+tr.status-ready td:nth-child(4) {
+  color: var(--success);
+}
+
+.status-cancelled,
+.status-picked_up {
+  opacity: 0.65;
+}
+
+/* ตารางคิวของพนักงาน: จอแคบเลื่อนแนวนอนได้ */
+.staff-panel {
+  overflow-x: auto;
+}
+
+.queue-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 36rem;
+}
+
+.queue-table th,
+.queue-table td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}

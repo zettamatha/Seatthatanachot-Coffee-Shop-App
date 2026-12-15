@@ -1,0 +1,55 @@
+# CI (บท 11): ทุกครั้งที่ push หรือเปิด pull request GitHub จะรันเทสต์และ build ให้อัตโนมัติ
+# ถ้าขั้นไหนพัง จะขึ้นกากบาทแดงใน GitHub → รู้ทันทีว่าโค้ดล่าสุดมีปัญหา
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Backend - install
+        working-directory: backend
+        run: npm ci
+      - name: Backend - test (integration test กับ PostgreSQL/PGlite)
+        working-directory: backend
+        run: npm test
+
+      - name: Backend - วัดความเร็ว GET /api/drinks (ล้มถ้าเกินงบประมาณ)
+        working-directory: backend
+        run: npm run bench
+
+      - name: ตรวจชุดข้อมูลการเรียนรู้ (สคีมา, ความเป็นส่วนตัว, การค้นคืน)
+        run: node scripts/check-learning-data.mjs
+
+      - name: Frontend - install
+        working-directory: frontend
+        run: npm ci
+      - name: Frontend - test
+        working-directory: frontend
+        run: npm test
+      - name: Frontend - build
+        working-directory: frontend
+        run: npm run build
+
+      # smoke test: เปิดเซิร์ฟเวอร์จริงจากเครื่องสะอาด แล้วตรวจว่าตอบได้
+      # (พิสูจน์ว่า "คนอื่นรันต่อจาก repo ได้" ไม่ใช่ได้แค่เครื่องผม)
+      - name: Smoke test
+        env:
+          PORT: 3000
+          STATIC_DIR: ../frontend/dist
+        run: |
+          node backend/src/server.js &
+          for i in $(seq 1 30); do curl -fs http://localhost:3000/api/ready && break; sleep 1; done
+          curl -fs http://localhost:3000/api/health
+          curl -fs http://localhost:3000/api/drinks | grep -q LATTE
+          curl -fs http://localhost:3000/ | grep -q '<div id="root">'

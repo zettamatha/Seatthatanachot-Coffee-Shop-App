@@ -1,0 +1,18 @@
+{
+  "name": "campus-coffee-queue",
+  "private": true,
+  "description": "คำสั่งรวมของทั้งโปรเจกต์ รันจากโฟลเดอร์บนสุด",
+  "scripts": {
+    "setup": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "dev": "concurrently --names api,web --prefix-colors blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix backend start",
+    "check": "npm test && npm run learning:check && npm run build",
+    "learning:check": "node scripts/check-learning-data.mjs",
+    "bench": "npm --prefix backend run bench"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
